@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="te">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#182b49"><title>VR GARMENTS – Shop Accounts</title>
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand"><div class="logo">VR</div><div><h1>VR GARMENTS</h1><small>SHOP ACCOUNTS</small></div></div><button class="iconbtn" id="backupTop" title="Backup">⬇️</button></header>
+<main>
+<section id="dashboard" class="page active">
+  <div class="welcome"><div><small id="today"></small><h2>నమస్కారం 👋</h2><p>ఈరోజు షాప్ లెక్కలు</p></div><span class="tag">MY SHOP</span></div>
+  <div class="summary"><div class="metric green"><small>ఈరోజు వసూళ్లు</small><strong id="todayIn">₹0</strong></div><div class="metric red"><small>ఈరోజు ఖర్చులు</small><strong id="todayOut">₹0</strong></div><div class="metric blue"><small>కస్టమర్ బాకీలు</small><strong id="dueTotal">₹0</strong></div><div class="metric dark"><small>ఈరోజు నికర నగదు</small><strong id="todayNet">₹0</strong></div></div>
+  <h3>త్వరిత ఎంట్రీలు</h3>
+  <div class="tiles">
+    <button class="tile" data-open="customer"><span>👥</span><b>కస్టమర్ బిల్లు</b></button>
+    <button class="tile" data-open="salary"><span>🧵</span><b>జీతాలు</b></button>
+    <button class="tile" data-open="maintenance"><span>🏪</span><b>షాప్ ఖర్చులు</b></button>
+    <button class="tile" data-open="outside"><span>✂️</span><b>బయటి పనులు</b></button>
+    <button class="tile" data-open="material"><span>🛍️</span><b>మెటీరియల్</b></button>
+    <button class="tile" data-open="personal"><span>🏠</span><b>సొంత / ఇంటి ఖర్చు</b></button>
+  </div>
+  <div class="sectionhead"><h3>ఇటీవలి లావాదేవీలు</h3><button class="textbtn" data-page="history">అన్నీ చూడండి</button></div>
+  <div id="recent" class="records empty">ఇంకా ఎంట్రీలు లేవు</div>
+</section>
+
+<section id="customer" class="page">
+ <div class="pagehead"><button class="back" data-page="dashboard">‹</button><div><h2>👥 కస్టమర్ బిల్లు</h2><small>బిల్లు మరియు చెల్లింపులు</small></div></div>
+ <div class="card">
+  <label>కస్టమర్ పేరు *</label><input id="cName" placeholder="ఉదా: వడ్డినేని శాంతి">
+  <label>మొబైల్ నంబర్</label><input id="cPhone" inputmode="tel" maxlength="10" placeholder="10 అంకెల మొబైల్">
+  <label>చిరునామా</label><input id="cAddress" placeholder="ఉదా: దర్సి">
+  <label>బిల్లు మొత్తం (₹) *</label><input id="cBill" type="number" min="0" step="0.01" placeholder="15000">
+  <label>ఇప్పుడు తీసుకున్న మొత్తం (₹)</label><input id="cPaid" type="number" min="0" step="0.01" placeholder="5000">
+  <label>తేదీ</label><input id="cDate" type="date">
+  <button class="primary full" id="saveCustomer">బిల్లు సేవ్ చేయండి</button>
+ </div>
+ <h3>కస్టమర్‌ను వెతకండి</h3><input id="customerSearch" placeholder="పేరు / మొబైల్ నంబర్">
+ <div id="customerList" class="records empty">కస్టమర్లు ఇక్కడ కనిపిస్తారు</div>
+</section>
+
+<section id="customerDetail" class="page">
+ <div class="pagehead"><button class="back" data-page="customer">‹</button><div><h2 id="detailName">కస్టమర్</h2><small id="detailMeta"></small></div></div>
+ <div class="summary one"><div class="metric blue"><small>మొత్తం బిల్లులు</small><strong id="detailBills">₹0</strong></div><div class="metric green"><small>చెల్లించిన మొత్తం</small><strong id="detailPaid">₹0</strong></div><div class="metric red"><small>మిగిలిన బాకీ</small><strong id="detailDue">₹0</strong></div></div>
+ <div class="card"><h3>➕ తదుపరి చెల్లింపు నమోదు</h3><label>ఎంత ఇచ్చారు? (₹)</label><input id="paymentAmount" type="number" min="0.01" step="0.01" placeholder="2000"><label>తేదీ</label><input id="paymentDate" type="date"><label>వివరణ (ఐచ్ఛికం)</label><input id="paymentNote" placeholder="నగదు / UPI మొదలైనవి"><button class="primary full" id="savePayment">చెల్లింపు సేవ్ చేయండి</button></div>
+ <h3>లావాదేవీల వివరాలు</h3><div id="customerTransactions" class="records"></div>
+</section>
+
+<section id="entry" class="page">
+ <div class="pagehead"><button class="back" data-page="dashboard">‹</button><div><h2 id="entryTitle">ఎంట్రీ</h2><small>ఖర్చు వివరాలు నమోదు చేయండి</small></div></div>
+ <div class="card"><label>వర్గం</label><select id="entryCategory"></select><label>ఎవరికి / ఎక్కడ? (ఐచ్ఛికం)</label><input id="entryPerson" placeholder="పేరు / షాప్ / వివరాలు"><label>వివరణ *</label><input id="entryDescription" placeholder="ఏ ఖర్చు చేశారో రాయండి"><label>మొత్తం (₹) *</label><input id="entryAmount" type="number" min="0.01" step="0.01" placeholder="ఉదా: 1500"><label>తేదీ</label><input id="entryDate" type="date"><label>గమనిక (ఐచ్ఛికం)</label><textarea id="entryNote" placeholder="అవసరమైతే వివరాలు"></textarea><button class="primary full" id="saveEntry">ఎంట్రీ సేవ్ చేయండి</button></div>
+</section>
+
+<section id="history" class="page">
+ <div class="pagehead"><button class="back" data-page="dashboard">‹</button><div><h2>📒 అన్ని లావాదేవీలు</h2><small>వసూళ్లు మరియు ఖర్చులు</small></div></div>
+ <div class="filters"><input id="historySearch" placeholder="వివరణ / పేరు వెతకండి"><select id="historyType"><option value="all">అన్నీ</option><option value="income">వసూళ్లు</option><option value="expense">ఖర్చులు</option></select></div>
+ <div id="historyList" class="records"></div>
+</section>
+
+<section id="reports" class="page">
+ <div class="pagehead"><button class="back" data-page="dashboard">‹</button><div><h2>📊 రిపోర్టులు</h2><small>నెలవారీ షాప్ లెక్కలు</small></div></div>
+ <div class="card"><label>నెల ఎంచుకోండి</label><input type="month" id="reportMonth"><div class="reportgrid"><div><small>వసూళ్లు</small><b id="rIncome">₹0</b></div><div><small>ఖర్చులు</small><b id="rExpense">₹0</b></div><div><small>నికర నగదు</small><b id="rNet">₹0</b></div><div><small>కస్టమర్ బాకీలు</small><b id="rDue">₹0</b></div></div></div>
+ <h3>ఖర్చుల విభజన</h3><div id="categoryReport" class="records"></div>
+ <button class="secondary full" id="exportCsv">Excel కోసం CSV డౌన్‌లోడ్</button>
+</section>
+
+<section id="settings" class="page">
+ <div class="pagehead"><button class="back" data-page="dashboard">‹</button><div><h2>⚙️ సెట్టింగ్స్ & Backup</h2><small>మీ డేటా భద్రత</small></div></div>
+ <div class="card"><h3>📦 డేటా Backup</h3><p>మీ మొబైల్‌లో ఉన్న మొత్తం డేటాను ఫైల్‌గా సేవ్ చేసుకోండి.</p><button class="primary full" id="backupBtn">Backup డౌన్‌లోడ్</button><label class="filelabel">Backup ఫైల్‌ను Restore చేయండి<input type="file" id="restoreFile" accept=".json,application/json"></label><p class="hint">Restore చేస్తే ప్రస్తుతం ఉన్న డేటా స్థానంలో Backup డేటా వస్తుంది. ముందుగా ప్రస్తుత డేటాకు Backup తీసుకోండి.</p></div>
+ <div class="card"><h3>ℹ️ అప్లికేషన్ గురించి</h3><p><b>VR GARMENTS – Shop Accounts</b></p><p class="hint">డేటా ఈ పరికరంలోని బ్రౌజర్‌లోనే నిల్వ ఉంటుంది. బ్రౌజర్ డేటా తొలగిస్తే సమాచారం పోవచ్చు. తరచుగా Backup తీసుకోండి.</p><button class="danger full" id="clearData">మొత్తం డేటా తొలగించు</button></div>
+</section>
+</main>
+<nav class="bottom"><button class="nav active" data-page="dashboard"><span>🏠</span>హోమ్</button><button class="nav" data-page="customer"><span>👥</span>కస్టమర్లు</button><button class="nav" data-page="history"><span>📒</span>లావాదేవీలు</button><button class="nav" data-page="reports"><span>📊</span>రిపోర్టులు</button><button class="nav" data-page="settings"><span>⚙️</span>మరిన్ని</button></nav>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
