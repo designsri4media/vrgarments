@@ -27,33 +27,33 @@
 <section id="customer" class="page">
  <div class="pagehead"><button class="back" data-page="dashboard">‹</button><div><h2>👥 కస్టమర్ బిల్లు</h2><small>బిల్లు మరియు చెల్లింపులు</small></div></div>
  <div class="card">
-  <label>కస్టమర్ పేరు *</label><input id="cName" placeholder="ఉదా: వడ్డినేని శాంతి">
-  <label>మొబైల్ నంబర్</label><input id="cPhone" inputmode="tel" maxlength="10" placeholder="10 అంకెల మొబైల్">
-  <label>చిరునామా</label><input id="cAddress" placeholder="ఉదా: దర్సి">
-  <label>బిల్లు మొత్తం (₹) *</label><input id="cBill" type="number" min="0" step="0.01" placeholder="15000">
-  <label>ఇప్పుడు తీసుకున్న మొత్తం (₹)</label><input id="cPaid" type="number" min="0" step="0.01" placeholder="5000">
+  <label>కస్టమర్ పేరు *</label><input id="cName">
+  <label>మొబైల్ నంబర్</label><input id="cPhone" inputmode="tel" maxlength="10">
+  <label>చిరునామా</label><input id="cAddress">
+  <label>బిల్లు మొత్తం (₹) *</label><input id="cBill" type="number" min="0" step="0.01">
+  <label>ఇప్పుడు తీసుకున్న మొత్తం (₹)</label><input id="cPaid" type="number" min="0" step="0.01">
   <label>తేదీ</label><input id="cDate" type="date">
   <button class="primary full" id="saveCustomer">బిల్లు సేవ్ చేయండి</button>
  </div>
- <h3>కస్టమర్‌ను వెతకండి</h3><input id="customerSearch" placeholder="పేరు / మొబైల్ నంబర్">
+ <h3>కస్టమర్‌ను వెతకండి</h3><input id="customerSearch">
  <div id="customerList" class="records empty">కస్టమర్లు ఇక్కడ కనిపిస్తారు</div>
 </section>
 
 <section id="customerDetail" class="page">
- <div class="pagehead"><button class="back" data-page="customer">‹</button><div><h2 id="detailName">కస్టమర్</h2><small id="detailMeta"></small></div></div>
+ <div class="pagehead"><button class="back" data-page="customer">‹</button><div style="flex:1"><h2 id="detailName">కస్టమర్</h2><small id="detailMeta"></small></div><button class="secondary" id="editCustomerBtn">Edit</button><button class="danger" id="deleteCustomerBtn">Delete</button></div>
  <div class="summary one"><div class="metric blue"><small>మొత్తం బిల్లులు</small><strong id="detailBills">₹0</strong></div><div class="metric green"><small>చెల్లించిన మొత్తం</small><strong id="detailPaid">₹0</strong></div><div class="metric red"><small>మిగిలిన బాకీ</small><strong id="detailDue">₹0</strong></div></div>
- <div class="card"><h3>➕ తదుపరి చెల్లింపు నమోదు</h3><label>ఎంత ఇచ్చారు? (₹)</label><input id="paymentAmount" type="number" min="0.01" step="0.01" placeholder="2000"><label>తేదీ</label><input id="paymentDate" type="date"><label>వివరణ (ఐచ్ఛికం)</label><input id="paymentNote" placeholder="నగదు / UPI మొదలైనవి"><button class="primary full" id="savePayment">చెల్లింపు సేవ్ చేయండి</button></div>
+ <div class="card" id="paymentCard"><h3>➕ తదుపరి చెల్లింపు నమోదు</h3><label>ఎంత ఇచ్చారు? (₹)</label><input id="paymentAmount" type="number" min="0.01" step="0.01"><label>తేదీ</label><input id="paymentDate" type="date"><label>వివరణ (ఐచ్ఛికం)</label><input id="paymentNote"><button class="primary full" id="savePayment">చెల్లింపు సేవ్ చేయండి</button></div>
  <h3>లావాదేవీల వివరాలు</h3><div id="customerTransactions" class="records"></div>
 </section>
 
 <section id="entry" class="page">
  <div class="pagehead"><button class="back" data-page="dashboard">‹</button><div><h2 id="entryTitle">ఎంట్రీ</h2><small>ఖర్చు వివరాలు నమోదు చేయండి</small></div></div>
- <div class="card"><label>వర్గం</label><select id="entryCategory"></select><label>ఎవరికి / ఎక్కడ? (ఐచ్ఛికం)</label><input id="entryPerson" placeholder="పేరు / షాప్ / వివరాలు"><label>వివరణ *</label><input id="entryDescription" placeholder="ఏ ఖర్చు చేశారో రాయండి"><label>మొత్తం (₹) *</label><input id="entryAmount" type="number" min="0.01" step="0.01" placeholder="ఉదా: 1500"><label>తేదీ</label><input id="entryDate" type="date"><label>గమనిక (ఐచ్ఛికం)</label><textarea id="entryNote" placeholder="అవసరమైతే వివరాలు"></textarea><button class="primary full" id="saveEntry">ఎంట్రీ సేవ్ చేయండి</button></div>
+ <div class="card"><label>వర్గం</label><select id="entryCategory"></select><label>ఎవరికి / ఎక్కడ? (ఐచ్ఛికం)</label><input id="entryPerson"><label>వివరణ *</label><input id="entryDescription"><label>మొత్తం (₹) *</label><input id="entryAmount" type="number" min="0.01" step="0.01"><label>తేదీ</label><input id="entryDate" type="date"><label>గమనిక (ఐచ్ఛికం)</label><textarea id="entryNote"></textarea><button class="primary full" id="saveEntry">ఎంట్రీ సేవ్ చేయండి</button></div>
 </section>
 
 <section id="history" class="page">
  <div class="pagehead"><button class="back" data-page="dashboard">‹</button><div><h2>📒 అన్ని లావాదేవీలు</h2><small>వసూళ్లు మరియు ఖర్చులు</small></div></div>
- <div class="filters"><input id="historySearch" placeholder="వివరణ / పేరు వెతకండి"><select id="historyType"><option value="all">అన్నీ</option><option value="income">వసూళ్లు</option><option value="expense">ఖర్చులు</option></select></div>
+ <div class="filters"><input id="historySearch"><select id="historyType"><option value="all">అన్నీ</option><option value="income">వసూళ్లు</option><option value="expense">ఖర్చులు</option></select></div>
  <div id="historyList" class="records"></div>
 </section>
 
